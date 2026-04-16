@@ -1,40 +1,76 @@
-<div class="container">
 
-  <!-- Success -->
-  <div *ngIf="isSuccess" class="success-box">
-    <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" alt="success">
-    <h2>Login Successful!</h2>
-    <button (click)="goToLogin()">Back</button>
-  </div>
 
-  <!-- Login -->
-  <div *ngIf="isLoginView && !isSuccess" class="form-box">
-    <h2>Login</h2>
+<!-- LOGIN (shown if NOT logged in) -->
+<div *ngIf="!isLoggedIn" class="login-container">
+  <div class="login-card">
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Login to view my portfolio</p>
 
-    <input type="email" placeholder="Email" [(ngModel)]="email">
+    <input type="text" placeholder="Username" [(ngModel)]="username">
     <input type="password" placeholder="Password" [(ngModel)]="password">
 
     <button (click)="login()">Login</button>
 
-    <p>
-      Don't have an account?
-      <a (click)="goToRegister()">Register here</a>
-    </p>
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
   </div>
+</div>
 
-  <!-- Register -->
-  <div *ngIf="!isLoginView" class="form-box">
-    <h2>Register</h2>
+<!-- PORTFOLIO (shown AFTER login) -->
+<div *ngIf="isLoggedIn" class="main-container">
 
-    <input type="email" placeholder="Email" [(ngModel)]="regEmail">
-    <input type="password" placeholder="Password" [(ngModel)]="regPassword">
+  <!-- LOGOUT BUTTON -->
+  <button class="logout-btn" (click)="logout()">Logout</button>
 
-    <button (click)="register()">Register</button>
+  <!-- HOME -->
+  <section id="home" class="hero">
+    <h1>Hello, I'm Kysha Mae C. Rocabo</h1>
+    <p>Age: 20 | Birthdate: August 26, 2005 | Student ID: 2023-06709</p>
+    <p>Frontend Developer | Angular Enthusiast</p>
+  </section>
 
-    <p>
-      Already have an account?
-      <a (click)="goToLogin()">Login here</a>
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p><strong>Name:</strong> Kysha Mae C. Rocabo</p>
+    <p><strong>Age:</strong> 20</p>
+    <p><strong>Birthdate:</strong> August 26, 2005</p>
+    <p><strong>Student ID:</strong> 2023-06709</p>
+    <p><strong>Course:</strong> Bachelor of Science in Information Technology</p>
+    <p><strong>Address:</strong> Brgy. Sacme Tanauan Leyte</p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li>Angular</li>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+      <li>TypeScript</li>
+    </ul>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <ul>
+      <li>Portfolio Website (Angular)</li>
+      <li>School Project: Web App</li>
+      <li>Sample CRUD App</li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: rkyshamae@gmail.com</p>
+    <p>Phone: 09264417198</p>
+    <p>GitHub: 
+      <a href="https://github.com/kyshamaerocabo-droid" target="_blank">
+        GitHub Profile
+      </a>
     </p>
-  </div>
+  </section>
 
 </div>
