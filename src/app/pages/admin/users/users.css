@@ -7,7 +7,6 @@
   width: 100%;
   margin: 0;
 
-  
   background-color: #af2adb;
   background-image: 
     radial-gradient(at 0% 0%, #e02932 0px, transparent 50%),
@@ -18,7 +17,7 @@
   font-family: 'Segoe UI', system-ui, sans-serif;
 }
 
-/* Widened Glassmorphism Container */
+/* Glass Container */
 .container {
   width: 95%; 
   max-width: 600px;     
@@ -26,167 +25,439 @@
   border-radius: 28px;
   box-sizing: border-box; 
 
-  /* Glassmorphism Core */
   background: rgba(243, 237, 237, 0.1); 
   backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
 
-  /* Borders and Depth */
   border: 1px solid rgba(255, 255, 255, 0.25);
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
 
   color: #ffffff;
 }
 
+/* Title */
 h2 {
   text-align: center;
-  margin-top: 0;
   margin-bottom: 30px;
   font-size: 2.2rem;
   font-weight: 800;
-  letter-spacing: -1px;
 }
 
-.field {
-  margin-bottom: 22px;
-}
-
+/* Labels */
 label {
   display: block;
+  margin-bottom: 6px;
+  margin-top: 15px;
   font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 8px;
-  color: rgba(255, 255, 255, 0.9);
 }
 
-/* Glassy Inputs */
-input {
+/* Inputs */
+input, select {
   width: 100%;
-  padding: 14px 18px;
-  border-radius: 14px;
+  padding: 12px;
+  border-radius: 12px;
+
   border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-  font-size: 16px;
+  background: rgba(255,255,255,0.08);
+  color: rgb(26, 26, 26);
+
   outline: none;
-  transition: all 0.3s ease;
-  box-sizing: border-box;
 }
 
-input:focus {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.8);
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.05);
-}
-
-input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
-}
-
-/* Vibrant Purple Button */
+/* Button */
 button {
   width: 100%;
-  padding: 16px;
-  margin-top: 10px;
+  padding: 14px;
+  margin-top: 20px;
+
   border: none;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
   color: white;
-  font-size: 17px;
-  font-weight: 700;
+
+  font-weight: bold;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 24px rgba(109, 40, 217, 0.5);
-  filter: brightness(1.1);
+  transform: translateY(-2px);
 }
 
-/* Footer & Links */
-.footer {
-  text-align: center;
-  font-size: 15px;
-  margin-top: 30px;
-  color: rgba(255, 255, 255, 0.7);
-}
+/* ================= TABLE FIX (NO DESIGN REMOVED) ================= */
 
-a {
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 2px solid rgba(139, 92, 246, 0.5);
-  transition: 0.3s;
-}
-
-a:hover {
-  border-bottom-color: #fff;
-}
-
-/* FIXED TABLE STYLING */
+/* TABLE CONTAINER */
 .table-container {
   width: 100%;
-  margin-top: 35px;
-  border-radius: 16px;
-  overflow: hidden; /* Ensures table corners match container */
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 30px;
+  overflow-x: auto; /* prevents breaking */
 }
 
+/* TABLE */
 table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: auto; /* allow flexible width */
   background: rgba(255, 255, 255, 0.03);
-  table-layout: fixed; /* Fixes table width inside container */
 }
 
+/* HEADER */
 th {
   background: rgba(255, 255, 255, 0.1);
   padding: 14px;
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 1px;
   text-align: center;
 }
 
+/* CELLS */
 td {
   padding: 14px;
   text-align: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+
   font-size: 14px;
+
+  /* FIX OVERFLOW */
+  white-space: normal;
+  word-break: break-word;
 }
 
-/* Remove bottom border from last row */
+/* COLUMN WIDTH CONTROL */
+th:nth-child(1), td:nth-child(1) { width: 15%; } /* Username */
+th:nth-child(2), td:nth-child(2) { width: 30%; } /* Email */
+th:nth-child(3), td:nth-child(3) { width: 15%; } /* Contact */
+th:nth-child(4), td:nth-child(4) { width: 15%; } /* Address */
+th:nth-child(5), td:nth-child(5) { width: 20%; } /* Role */
+
+/* REMOVE LAST BORDER */
 tr:last-child td {
   border-bottom: none;
 }
+
+/* ERROR */
 .error-glass {
-  /* Layout */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 20px 0;
-  padding: 12px 16px;
-  
-  /* Glassmorphism Logic */
-  background: rgba(255, 0, 0, 0.1); /* Very slight red tint */
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  
-  /* Border & Text */
-  border: 1px solid rgba(255, 50, 50, 0.3);
-  border-radius: 12px;
-  color: #ff8585; /* Soft red for better readability on purple */
-  font-size: 14px;
-  font-weight: 600;
-  
-  /* Entry Animation */
-  animation: fadeIn 0.3s ease-in-out;
+  margin-top: 15px;
+  padding: 10px;
+
+  background: rgba(255,0,0,0.1);
+  border-radius: 10px;
+
+  text-align: center;
+}
+/* ================= DASHBOARD DESIGN (ADDED ONLY - NO REMOVAL) ================= */
+
+/* FULL DASHBOARD WRAPPER */
+.main-container {
+  min-height: 100vh;
+  width: 100%;
+  padding: 30px;
+  box-sizing: border-box;
+  color: white;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-5px); }
-  to { opacity: 1; transform: translateY(0); }
+/* LOGOUT BUTTON */
+.logout-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+
+  background: #ef4444;
+  color: white;
+  cursor: pointer;
+
+  z-index: 9999;
+}
+
+/* HERO SECTION */
+.hero {
+  text-align: center;
+  margin-top: 80px;
+  padding: 30px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* SECTION BOXES */
+section {
+  margin-top: 30px;
+  padding: 25px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* HEADINGS */
+section h2 {
+  margin-bottom: 15px;
+  font-size: 22px;
+}
+
+/* LISTS */
+ul {
+  padding-left: 20px;
+}
+
+ul li {
+  margin-bottom: 8px;
+}
+
+/* CONTACT LINKS */
+a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* LOGIN CARD (OPTIONAL IMPROVEMENT) */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.login-card {
+  width: 350px;
+  padding: 30px;
+
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+
+  text-align: center;
+}
+
+.login-card input {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+
+  border-radius: 10px;
+  border: none;
+}
+
+.login-card button {
+  width: 100%;
+  margin-top: 10px;
+}
+/* ================= NEW SIDEBAR LAYOUT ================= */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  height: 100vh;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+
+  border-right: 1px solid rgba(255,255,255,0.2);
+}
+
+/* TOP SECTION */
+.nav-top {
+  display: flex;
+  flex-direction: column;
+}
+
+/* LOGO */
+.logo {
+  color: white;
+  margin-bottom: 20px;
+}
+
+/* NAV LINKS */
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+nav a:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* LOGOUT BUTTON (BOTTOM FIXED NATURALLY) */
+.logout-btn {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+
+  background: #ef4444;
+  color: white;
+
+  cursor: pointer;
+}
+/* ================= SIDEBAR FIX (OVERRIDE ONLY) ================= */
+
+/* make layout correct */
+.dashboard-layout,
+.app-layout {
+  display: flex;
+}
+
+/* sidebar clean structure */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 240px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* nav spacing */
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.sidebar nav a {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.sidebar nav a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* IMPORTANT: override OLD logout fixed behavior */
+.sidebar .logout-btn {
+  position: static !important;
+  width: 100%;
+  margin-top: auto;
+
+  background: #ef4444;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+}
+
+/* push content away from sidebar */
+.main-container {
+  margin-left: 240px;
+  width: calc(100% - 240px);
+  padding: 30px;
+  box-sizing: border-box;
+}
+/* ================= DASHBOARD STATS ================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.stat-card h4 {
+  margin-bottom: 10px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.stat-card p {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.online {
+  color: #00ff99;
+}
+
+/* ================= DASHBOARD TABLE WRAPPER ================= */
+
+.table-box {
+  margin-top: 30px;
+  padding: 20px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.table-box h2 {
+  color: white;
+  margin-bottom: 15px;
+}
+
+/* override your existing table for dashboard only */
+.table-box table {
+  width: 100%;
+  border-collapse: collapse;
+  color: white;
+}
+
+.table-box th {
+  background: rgba(255,255,255,0.15);
+  padding: 12px;
+}
+
+.table-box td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
 }

@@ -1,4 +1,33 @@
-<div class="container">
+<!-- ================= LOGIN ================= -->
+<div class="container" *ngIf="currentPage === 'login'">
+
+  <h2>Login</h2>
+
+  <label>Username</label>
+  <input type="text" [(ngModel)]="loginUsername">
+
+  <label>Password</label>
+  <input type="password" [(ngModel)]="loginPassword">
+
+  <button type="button" (click)="login()">Login</button>
+
+  <br><br>
+
+  <p style="color:red" *ngIf="loginError">
+    {{ loginError }}
+  </p>
+
+  <p>
+    Don't have an account?
+    <a style="cursor:pointer" (click)="currentPage='register'">
+      Register here
+    </a>
+  </p>
+
+</div>
+
+<!-- ================= REGISTER ================= -->
+<div class="container" *ngIf="currentPage === 'register'">
 
   <h2>Register</h2>
 
@@ -50,27 +79,176 @@
 
   </form>
 
-  <br><br>
-
-  <p>Already have an account? <a href="#">Login</a></p>
-
-  <table border="1">
-    <tr>
-      <th>Username</th>
-      <th>Email</th>
-      <th>Contact</th>
-      <th>Address</th>
-    </tr>
-    <tr *ngFor="let u of users">
-      <td>{{u.username}}</td>
-      <td>{{u.email}}</td>
-      <td>{{u.contact}}</td>
-      <td>{{u.address}}</td>
-    </tr>
-  </table>
-
   <br>
+
+  <p>
+    Already have an account?
+    <a style="cursor:pointer" (click)="currentPage='login'">
+      Login
+    </a>
+  </p>
+
+  <!-- USERS TABLE -->
+  <div class="table-container">
+    <table>
+      <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Contact</th>
+        <th>Address</th>
+        <th>Role</th>
+      </tr>
+
+      <tr *ngFor="let u of users">
+        <td>{{u.username}}</td>
+        <td>{{u.email}}</td>
+        <td>{{u.contact}}</td>
+        <td>{{u.address}}</td>
+        <td>{{u.role}}</td>
+      </tr>
+    </table>
+  </div>
 
   <p style="color:red">{{message}}</p>
 
+</div>
+
+<!-- ================= DASHBOARD (IMPROVED) ================= -->
+<div *ngIf="isLoggedIn && currentPage === 'dashboard'" class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <h2 class="logo">My App</h2>
+
+    <nav>
+      <a (click)="currentPage='dashboard'">Dashboard</a>
+      <a (click)="currentPage='portfolio'">Portfolio</a>
+    </nav>
+
+    <button class="logout-btn" (click)="logout()">Logout</button>
+
+  </aside>
+
+  <!-- MAIN DASHBOARD -->
+  <div class="main-container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Dashboard</h1>
+      <p>Total Users: {{ users.length }}</p>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <h4>Total Users</h4>
+        <p>{{ users.length }}</p>
+      </div>
+
+      <div class="stat-card">
+        <h4>System Status</h4>
+        <p class="online">⚡ Online</p>
+      </div>
+
+      <div class="stat-card">
+        <h4>Active Users</h4>
+        <p>0</p>
+      </div>
+
+      <div class="stat-card">
+        <h4>New Users</h4>
+        <p>0</p>
+      </div>
+
+    </section>
+
+    <!-- RECENT USERS -->
+    <section class="table-box">
+
+      <h2>Recent Users</h2>
+
+      <div class="table-container">
+        <table>
+          <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Address</th>
+            <th>Role</th>
+          </tr>
+
+          <tr *ngFor="let u of users">
+            <td>{{u.username}}</td>
+            <td>{{u.email}}</td>
+            <td>{{u.contact}}</td>
+            <td>{{u.address}}</td>
+            <td>{{u.role}}</td>
+          </tr>
+        </table>
+      </div>
+
+    </section>
+
+  </div>
+</div>
+
+<!-- ================= PORTFOLIO ================= -->
+<div *ngIf="isLoggedIn && currentPage === 'portfolio'" class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <h2 class="logo">My Portfolio</h2>
+
+    <nav>
+      <a (click)="currentPage='dashboard'">Dashboard</a>
+      <a (click)="currentPage='portfolio'">Portfolio</a>
+    </nav>
+
+    <button class="logout-btn" (click)="logout()">Logout</button>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-container">
+
+    <section class="hero">
+      <h1>Hello, I'm Kysha Mae C. Rocabo</h1>
+      <p>Age: 20 | Student ID: 2023-06709</p>
+    </section>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <p><strong>Course:</strong> BSIT</p>
+      <p><strong>Address:</strong> Brgy. Sacme Tanauan Leyte</p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li>Angular</li>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>TypeScript</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <ul>
+        <li>Portfolio Website</li>
+        <li>CRUD App</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: example@gmail.com</p>
+      <p>Phone: 09264417198</p>
+    </section>
+
+  </div>
 </div>
