@@ -1,1 +1,264 @@
-/* You can add global styles to this file, and also import other style files */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #6a11cb, #8e44ad, #ff6ec4);
+  min-height: 100vh;
+  color: #fff;
+}
+
+
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+
+.login-card {
+  width: 360px;
+  padding: 40px;
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.2);
+
+  text-align: center;
+}
+
+.login-card h2 {
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #eee;
+  margin-bottom: 20px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 10px;
+
+  border: none;
+  background: rgba(255,255,255,0.15);
+  color: white;
+
+  font-size: 14px;
+}
+
+.login-card input::placeholder {
+  color: #eee;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  border: none;
+
+  background: linear-gradient(to right, #8e44ad, #ff6ec4);
+  color: white;
+
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s ease;
+}
+
+.login-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.error {
+  color: #ffb3b3;
+  margin-top: 10px;
+}
+
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 240px;
+  height: 100vh;
+
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+
+  padding: 30px 20px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+.sidebar .logo {
+  font-size: 22px;
+  margin-bottom: 40px;
+}
+
+
+.sidebar nav a {
+  display: block;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sidebar nav a:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+
+.sidebar .logout-btn {
+  margin-top: auto;
+}
+
+
+.logout-btn {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(to right, #ff6ec4, #ff758c);
+  color: white;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  transform: scale(1.05);
+}
+
+
+.main-area {
+  margin-left: 240px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.topbar {
+  padding: 20px 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  position: sticky;
+  top: 0;
+
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+}
+
+
+.dashboard-content {
+  padding: 40px;
+}
+
+
+.cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1;
+  min-width: 200px;
+
+  padding: 25px;
+  border-radius: 15px;
+
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+
+
+.main-container {
+  max-width: 900px;
+  margin: 40px auto;
+
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+
+  padding: 40px;
+  border-radius: 20px;
+}
+
+
+.hero {
+  text-align: center;
+  margin-bottom: 30px;
+
+  background: linear-gradient(to right, #8e44ad, #6a11cb);
+  padding: 60px 20px;
+  border-radius: 15px;
+}
+
+
+section {
+  margin-bottom: 30px;
+}
+
+section h2 {
+  margin-bottom: 10px;
+  color: #ffd6f5;
+}
+
+
+#skills ul {
+  list-style: none;
+  text-align: center;
+}
+
+#skills li {
+  display: inline-block;
+  background: linear-gradient(to right, #8e44ad, #ff6ec4);
+  padding: 8px 15px;
+  margin: 5px;
+  border-radius: 20px;
+}
+
+
+#contact a {
+  color: #ffd6f5;
+}

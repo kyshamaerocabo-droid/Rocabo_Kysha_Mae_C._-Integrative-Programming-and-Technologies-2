@@ -1,119 +1,125 @@
-<!-- LOGIN / REGISTER -->
-<div *ngIf="!showDashboard" class="auth-container">
 
-  <div class="purple-container">
+<div *ngIf="currentPage === 'login'" class="login-container">
+  <div class="login-card">
+    <h2>Welcome Back</h2>
 
-    <!-- LOGIN FORM -->
-    <div *ngIf="isLoginMode" class="form-box">
-      <h2>Login</h2>
-      <p class="subtitle">Welcome back! Please login to your account.</p>
+    <input type="text" [(ngModel)]="username" placeholder="Username">
+    <input type="password" [(ngModel)]="password" placeholder="Password">
 
-      <form [formGroup]="authForm" (ngSubmit)="onSubmit()">
+    <button (click)="login()">Login</button>
 
-        <div class="form-group">
-          <input type="email" formControlName="email" placeholder="Email">
-          <small *ngIf="submitted && f['email']?.errors">Valid email is required</small>
-        </div>
-
-        <div class="form-group">
-          <input type="password" formControlName="password" placeholder="Password">
-          <small *ngIf="submitted && f['password']?.errors">Password must be at least 6 characters</small>
-        </div>
-
-        <button type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Please wait...' : 'Login' }}</button>
-
-      </form>
-
-      <p class="switch">Don't have an account? <a (click)="toggleMode()">Register</a></p>
-    </div>
-
-    <!-- REGISTER FORM -->
-    <div *ngIf="!isLoginMode" class="form-box">
-      <h2>Create Account</h2>
-      <p class="subtitle">Sign up and start using your account.</p>
-
-      <form [formGroup]="authForm" (ngSubmit)="onSubmit()">
-
-        <div class="form-group">
-          <input type="text" formControlName="username" placeholder="Username">
-          <small *ngIf="submitted && f['username']?.errors">Username is required</small>
-        </div>
-
-        <div class="form-group">
-          <input type="email" formControlName="email" placeholder="Email">
-          <small *ngIf="submitted && f['email']?.errors">Valid email is required</small>
-        </div>
-
-        <div class="form-group">
-          <input type="password" formControlName="password" placeholder="Password">
-          <small *ngIf="submitted && f['password']?.errors">Password must be at least 6 characters</small>
-        </div>
-
-        <button type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Please wait...' : 'Register' }}</button>
-
-      </form>
-
-      <p class="switch">Already have an account? <a (click)="toggleMode()">Login</a></p>
-    </div>
-
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
   </div>
 </div>
 
-<!-- DASHBOARD (example for admin and student) -->
-<div *ngIf="showDashboard && currentRole === 'admin'" class="dashboard">
 
-  <div class="topbar">
-    <div class="welcome">
-      <h2>Welcome Back Admin 👑</h2>
-      <p>Manage your system from your dashboard</p>
-    </div>
+<div *ngIf="currentPage !== 'login'" class="dashboard-layout">
+
+  
+  <aside class="sidebar">
+    <h2 class="logo">My App</h2>
+
+    <nav>
+      <a (click)="currentPage='dashboard'">Dashboard</a>
+      <a (click)="currentPage='portfolio'">Portfolio</a>
+    </nav>
+
     <button class="logout-btn" (click)="logout()">Logout</button>
+  </aside>
+
+  
+  <div class="main-area">
+
+   
+    <div *ngIf="currentPage === 'dashboard'">
+
+      <div class="topbar">
+        <h3>Dashboard</h3>
+        <p>Welcome, Kysha 👋</p>
+      </div>
+
+      <div class="dashboard-content">
+        <div class="cards">
+
+          <div class="card">
+            <h3>👤 Profile</h3>
+            <p>View your portfolio</p>
+          </div>
+
+          <div class="card">
+            <h3>📁 Projects</h3>
+            <p>Your works</p>
+          </div>
+
+          <div class="card">
+            <h3>👥 Users</h3>
+            <p>Manage users</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    
+    <div *ngIf="currentPage === 'portfolio'" class="portfolio-page">
+
+      <div class="topbar">
+        <h3>My Portfolio</h3>
+      </div>
+
+      <div class="main-container">
+
+        
+        <section class="hero">
+          <h1>Hi, I'm Kysha Mae C. Rocabo</h1>
+          <p>Frontend Developer | Angular Enthusiast</p>
+        </section>
+
+        
+        <section>
+          <h2>About Me</h2>
+          <p>
+            I am a BSIT student passionate about building modern web applications
+            using Angular and frontend technologies.
+          </p>
+        </section>
+
+        
+        <section id="skills">
+          <h2>Skills</h2>
+          <ul>
+            <li>Angular</li>
+            <li>HTML & CSS</li>
+            <li>JavaScript / TypeScript</li>
+          </ul>
+        </section>
+
+        
+        <section>
+          <h2>Projects</h2>
+          <ul>
+            <li>Angular Portfolio Website</li>
+            <li>Login & Dashboard System</li>
+            <li>CRUD User Management</li>
+          </ul>
+        </section>
+
+        
+        <section>
+          <h2>Contact</h2>
+          <p>Email: rkyshamae@gmail.com</p>
+          <p>
+            GitHub:
+            <a href="https://github.com/kyshamaerocabo-droid" target="_blank">
+              github.com/kyshamaerocabo-droid
+            </a>
+          </p>
+        </section>
+
+      </div>
+
+    </div>
+
   </div>
-
-  <div class="cards">
-    <div class="card-box">
-      <h3>Users</h3>
-      <p>Manage registered users</p>
-    </div>
-    <div class="card-box">
-      <h3>Admin Tools</h3>
-      <p>Control admin settings</p>
-    </div>
-    <div class="card-box">
-      <h3>Students</h3>
-      <p>View student records</p>
-    </div>
-    <div class="card-box">
-      <h3>Reports</h3>
-      <p>Generate system reports</p>
-    </div>
-  </div>
-
-</div>
-
-<div *ngIf="showDashboard && currentRole === 'student'" class="dashboard">
-
-  <div class="topbar">
-    <div class="welcome">
-      <h2>Student Dashboard 🎓</h2>
-      <p>Welcome student! View your academic information.</p>
-    </div>
-    <button class="logout-btn" (click)="logout()">Logout</button>
-  </div>
-
-  <div class="cards">
-    <div class="card-box">
-      <h3>My Profile</h3>
-      <p>View your personal information</p>
-    </div>
-    <div class="card-box">
-      <h3>My Subjects</h3>
-      <p>Check your enrolled courses</p>
-    </div>
-    <div class="card-box">
-      <h3>Grades</h3>
-      <p>View your academic grades</p>
-    </div>
-  </div>
-
 </div>
